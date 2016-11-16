@@ -1,6 +1,6 @@
-# LSTM2D
+# LSTM-2D
 
-This page explains some of the details of the LSTM2D implementation.
+This page explains some of the details of the LSTM-2D implementation.
 
 ## Design
 
@@ -8,12 +8,26 @@ The first obvious observation is that all elements in the batch can be
 processed concurrently, since they are independent. The second observation is 
 that processing the input image in the 4 possible directions (top-left origin,
 top-right origin, bottom-left origin and bottom-right origin) can also
-be done in parallel. Most of the parallel implementations of the LSTM2D 
+be done in parallel. Most of the parallel implementations of the LSTM-2D 
 exploit these two aspects.
 
 However, notice that all elements on the same diagonal are independent from 
 each other. Thus, in order to further exploit parallelism the image is processed 
 diagonal-wise in the four possible directions.
+
+I got this idea from the paper "Parallel Multi-Dimensional LSTM, With 
+Application to Fast Biomedical Volumetric Image Segmentation" 
+(Marijn F. Stollenga, Wonmin Byeon, Marcus Liwicki, Juergen Schmidhuber), where
+they change the recurrent topology from the traditional LSTM-2D so that they can 
+process all elements in each row/column (depending on the direction) in parallel.
+
+The funny thing is that, people from Aachen developed the same idea independently
+and published it (winning the Best Student Paper Award at ICFHR-2016):
+"Handwriting Recognition with Large Multidimensional Long Short-Term Memory 
+Recurrent Neural Networks" (Paul Voigtlaender, Patrick Doetsch and Hermann Ney).
+Their implementation is also publicly available and, in fact, is very similar to
+this. However, it is embedded in their own Deep Learning toolkit and it's not easy
+to use it out-of-the-box.
 
 ## Performance
 
