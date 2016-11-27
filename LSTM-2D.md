@@ -42,21 +42,27 @@ Parameters of the input/output:
 - Input dim. (K) = 16
 - Output dim. (D) = 16
 
-The throughput is measured terms of processed input elements per second.
-That is: `H * W * N * K / duration`.
+The throughput is measured terms of the size parameters over 
+the duration (in seconds) to process it.
+That is: `H * W * N * K * D / duration`.
 
 ### CPU
-|      Algorithm        | Duration |    Throughput    |
-|-----------------------|----------|------------------|
-| BM_lstm_cpu_float_fw  | 806 ms   | 2.48094M items/s |
-| BM_lstm_cpu_float_bw  | 2170 ms  | 943.899k items/s |
-| BM_lstm_cpu_double_fw | 830 ms   | 2.40985M items/s |
-| BM_lstm_cpu_double_bw | 2297 ms  | 891.424k items/s |
+|      Algorithm                  | Duration |    Throughput    |
+|---------------------------------|----------|------------------|
+| BM_lstm_cpu_float_fw_inference  | 811 ms   | 39.4657M items/s |
+| BM_lstm_cpu_float_fw_training   | 812 ms   | 39.4275M items/s |
+| BM_lstm_cpu_float_bw            | 1366 ms  | 23.4206M items/s |
+| BM_lstm_cpu_double_fw_inference | 819 ms   | 39.0957M items/s |
+| BM_lstm_cpu_double_fw_training  | 825 ms   | 38.7963M items/s |
+| BM_lstm_cpu_double_bw           | 1491 ms  | 943.899k items/s |
+
 
 ### GPU
-|      Algorithm        | Duration |    Throughput    |
-|-----------------------|----------|------------------|
-| BM_lstm_gpu_float_fw  | 38 ms    | 52.8798M items/s |
-| BM_lstm_gpu_float_bw  | 387 ms   | 5.16576M items/s |
-| BM_lstm_gpu_double_fw | 168 ms   | 11.9179M items/s |
-| BM_lstm_gpu_double_bw | 1201 ms  | 1.66474M items/s |
+|      Algorithm                  | Duration |    Throughput    |
+|---------------------------------|----------|------------------|
+| BM_lstm_gpu_float_fw_inference  | 39 ms    | 810.148M items/s |
+| BM_lstm_gpu_float_fw_training   | 40 ms    | 809.749M items/s |
+| BM_lstm_gpu_float_bw            | 95 ms    | 335.517M items/s |
+| BM_lstm_gpu_double_fw_inference | 168 ms   | 189.929M items/s |
+| BM_lstm_gpu_double_fw_training  | 169 ms   | 189.847M items/s |
+| BM_lstm_gpu_double_bw           | 649 ms   | 49.3099M items/s |
