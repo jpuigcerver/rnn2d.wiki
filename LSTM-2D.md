@@ -20,6 +20,8 @@ Application to Fast Biomedical Volumetric Image Segmentation"
 (Marijn F. Stollenga, Wonmin Byeon, Marcus Liwicki, Juergen Schmidhuber), where
 they change the recurrent topology from the traditional LSTM-2D so that they can 
 process all elements in each row/column (depending on the direction) in parallel.
+Using a similar idea, one can easily notice that in the regular LSTM-2D topology
+the elements in any diagonal are independent.
 
 The funny thing is that, people from Aachen developed the same idea independently
 and published it (winning the Best Student Paper Award at ICFHR-2016):
