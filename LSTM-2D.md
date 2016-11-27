@@ -2,6 +2,21 @@
 
 This page explains some of the details of the LSTM-2D implementation.
 
+## Equations
+
+The LSTM-2D implements the following equations, for each coordinate _(i,j)_ in
+the input image **x**.
+
+![LSTM 2D equations](https://lh3.googleusercontent.com/qmmqVuizROSGcaOcbZSLJb2D6pT7mnVYD-EnKCJHgz_IKjoUy5qukfkJkFeuzxCzEHZs7FZmZBzXJXk)
+
+Vector **a** is the pre-cell activation input. Vectors **f, g, k, o** are the forget 
+gates for the y-coordinate and x-coordinate, the input gate and the output gate, 
+respectively. Finally, **c** and **y** are the cell state and layer output vectors.
+
+Matrices named **W**, **V**, **U** are the input weights, recurrent weights for the 
+y-coordinate and x-coordinate, respectively. And vectors named **b** are the biases
+for each of the gates.
+
 ## Design
 
 The first obvious observation is that all elements in the batch can be 
@@ -30,12 +45,6 @@ Recurrent Neural Networks" (Paul Voigtlaender, Patrick Doetsch and Hermann Ney).
 Their implementation is also publicly available and, in fact, is very similar to
 this. However, it is embedded in their own Deep Learning toolkit and it's not easy
 to use it out-of-the-box.
-
-## Equations
-
-The LSTM-2D implements the following equations, for each coordinate _(i,j)_ in the image.
-
-![LSTM 2D equations](https://github.com/jpuigcerver/rnn2d.wiki/blob/master/imgs/lstm2d_equation.png)
 
 ## Performance
 
