@@ -1,10 +1,10 @@
-# LSTM-2D
+# LSTM 2D
 
-This page explains some of the details of the LSTM-2D implementation.
+This page explains some of the details of the LSTM 2D implementation.
 
 ## Equations
 
-The LSTM-2D implements the following equations, for each coordinate _(i,j)_ in
+The LSTM 2D implements the following equations, for each coordinate _(i,j)_ in
 the input image **x**.
 
 ![LSTM 2D equations](https://lh3.googleusercontent.com/qmmqVuizROSGcaOcbZSLJb2D6pT7mnVYD-EnKCJHgz_IKjoUy5qukfkJkFeuzxCzEHZs7FZmZBzXJXk)
@@ -13,7 +13,7 @@ Vector **a** is the pre-cell activation input. Vectors **f, g, k, o** are the fo
 gates for the y-coordinate and x-coordinate, the input gate and the output gate, 
 respectively. Finally, **c** and **y** are the cell state and layer output vectors.
 
-Matrices named **W**, **V**, **U** are the input weights, recurrent weights for the 
+Matrices named **W**, **U**, **V** are the input weights, recurrent weights for the 
 y-coordinate and x-coordinate, respectively. And vectors named **b** are the biases
 for each of the gates.
 
@@ -23,7 +23,7 @@ The first obvious observation is that all elements in the batch can be
 processed concurrently, since they are independent. The second observation is 
 that processing the input image in the 4 possible directions (top-left origin,
 top-right origin, bottom-left origin and bottom-right origin) can also
-be done in parallel. Most of the parallel implementations of the LSTM-2D 
+be done in parallel. Most of the parallel implementations of the LSTM 2D 
 exploit these two aspects.
 
 However, notice that all elements on the same diagonal are independent from 
@@ -33,10 +33,17 @@ diagonal-wise in the four possible directions.
 I got this idea from the paper "Parallel Multi-Dimensional LSTM, With 
 Application to Fast Biomedical Volumetric Image Segmentation" 
 (Marijn F. Stollenga, Wonmin Byeon, Marcus Liwicki, Juergen Schmidhuber), where
-they change the recurrent topology from the traditional LSTM-2D so that they can 
+they change the recurrent topology from the traditional LSTM 2D so that they can 
 process all elements in each row/column (depending on the direction) in parallel.
-Using a similar idea, one can easily notice that in the regular LSTM-2D topology
+Using a similar idea, one can easily notice that in the regular LSTM 2D topology
 the elements in any diagonal are independent.
+
+![LSTM 2D Dependencies diagram](https://lh5.googleusercontent.com/jb7g-8JWaVRD5y1M5SX18bsTEyamppQgAmUbS1Qtm2wtR8pdh4yAO-2lu4eCO5SI8qnKMvN--XS4hZY)
+![LSTM 2D Processing order](https://lh6.googleusercontent.com/I3wj9jkLkbH-MZUGNcgx0k3o8WS9vMTZgLj1c6KmRWmFMKjdX3wL0tFq2KjcJiF0sdVnCaTWOrMCZ8g)
+
+Using this idea, and assuming that the number of cores is not the bottleneck, one 
+can reduce the time needed to process an image from _O(W * H)_ to _O(W + H)_, 
+since there are _W + H - 1_ diagonals in a image with _H_ rows and _W_ columns.
 
 The funny thing is that, people from Aachen developed the same idea independently
 and published it (winning the Best Student Paper Award at ICFHR-2016):
