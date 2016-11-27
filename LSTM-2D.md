@@ -31,6 +31,15 @@ Their implementation is also publicly available and, in fact, is very similar to
 this. However, it is embedded in their own Deep Learning toolkit and it's not easy
 to use it out-of-the-box.
 
+## Equations
+
+The LSTM-2D implements the following equations, for each coordinate _(i,j)_ in the image.
+
+
+
+
+
+
 ## Performance
 
 All experiments where performed on a Intel(R) Core(TM) i5-4460  CPU @ 3.20GHz,
@@ -56,8 +65,7 @@ That is: `H * W * N * K * D / duration`.
 | BM_lstm_cpu_float_bw            | 1366 ms  | 23.4206M items/s |
 | BM_lstm_cpu_double_fw_inference | 819 ms   | 39.0957M items/s |
 | BM_lstm_cpu_double_fw_training  | 825 ms   | 38.7963M items/s |
-| BM_lstm_cpu_double_bw           | 1491 ms  | 943.899k items/s |
-
+| BM_lstm_cpu_double_bw           | 1491 ms  | 21.4661M items/s |
 
 ### GPU
 |      Algorithm                  | Duration |    Throughput    |
