@@ -35,10 +35,7 @@ to use it out-of-the-box.
 
 The LSTM-2D implements the following equations, for each coordinate _(i,j)_ in the image.
 
-
-
-
-
+![LSTM 2D equations](https://github.com/jpuigcerver/rnn2d.wiki/blob/master/imgs/lstm2d_equation.png)
 
 ## Performance
 
