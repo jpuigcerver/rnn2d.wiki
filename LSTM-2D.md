@@ -36,7 +36,10 @@ Application to Fast Biomedical Volumetric Image Segmentation"
 they change the recurrent topology from the traditional LSTM 2D so that they can 
 process all elements in each row/column (depending on the direction) in parallel.
 Using a similar idea, one can easily notice that in the regular LSTM 2D topology
-the elements in any diagonal are independent.
+the elements in any diagonal are independent. This is shown in the two images
+bellow: the first image shows the dependencies of each output coordinate, and
+the second image shows the order in which coordinates are processed (all elements
+processed concurrently are labeled with the same number and color).
 
 ![LSTM 2D Dependencies diagram](https://lh5.googleusercontent.com/jb7g-8JWaVRD5y1M5SX18bsTEyamppQgAmUbS1Qtm2wtR8pdh4yAO-2lu4eCO5SI8qnKMvN--XS4hZY)
 ![LSTM 2D Processing order](https://lh6.googleusercontent.com/I3wj9jkLkbH-MZUGNcgx0k3o8WS9vMTZgLj1c6KmRWmFMKjdX3wL0tFq2KjcJiF0sdVnCaTWOrMCZ8g)
@@ -89,3 +92,5 @@ That is: `H * W * N * K * D / duration`.
 | BM_lstm_gpu_double_fw_inference | 168 ms   | 189.929M items/s |
 | BM_lstm_gpu_double_fw_training  | 169 ms   | 189.847M items/s |
 | BM_lstm_gpu_double_bw           | 649 ms   | 49.3099M items/s |
+
+These times were taken using the benchmarks in `bench/lstm_{cpu,gpu}_benchmark`.
