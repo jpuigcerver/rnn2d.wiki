@@ -7,7 +7,7 @@ This page explains some of the details of the LSTM 2D implementation.
 The LSTM 2D implements the following equations, for each coordinate _(i,j)_ in
 the input image **x**.
 
-![LSTM 2D equations](https://lh3.googleusercontent.com/qmmqVuizROSGcaOcbZSLJb2D6pT7mnVYD-EnKCJHgz_IKjoUy5qukfkJkFeuzxCzEHZs7FZmZBzXJXk)
+[[images/lstm2d_equation_500x220.png]]
 
 Vector **a** is the pre-cell activation input. Vectors **f, g, k, o** are the forget 
 gates for the y-coordinate and x-coordinate, the input gate and the output gate, 
@@ -41,8 +41,8 @@ bellow: the first image shows the dependencies of each output coordinate, and
 the second image shows the order in which coordinates are processed (all elements
 processed concurrently are labeled with the same number and color).
 
-![LSTM 2D Dependencies diagram](https://lh5.googleusercontent.com/jb7g-8JWaVRD5y1M5SX18bsTEyamppQgAmUbS1Qtm2wtR8pdh4yAO-2lu4eCO5SI8qnKMvN--XS4hZY)
-![LSTM 2D Processing order](https://lh6.googleusercontent.com/I3wj9jkLkbH-MZUGNcgx0k3o8WS9vMTZgLj1c6KmRWmFMKjdX3wL0tFq2KjcJiF0sdVnCaTWOrMCZ8g)
+[[images/lstm2d_dependency_200x209.png]]
+[[images/lstm2d_order_200x209.png]]
 
 Using this idea, and assuming that the number of cores is not the bottleneck, one 
 can reduce the time needed to process an image from _O(W * H)_ to _O(W + H)_, 
