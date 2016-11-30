@@ -60,41 +60,48 @@ to use it out-of-the-box.
 
 All experiments where performed on a Intel(R) Core(TM) i7-3820 CPU 
 (4 cores @ 3.60GHz, with multithreading), and using a NVIDIA GTX 780 
-(2304 cores @ 1.03 GHz) ATLAS BLAS implementation was used for the CPU benchmark
-and CUDA 7.5 for the GPU benchmark. Benchmarks can be run again using the 
-`bench/lstm_{cpu,gpu}_benchmark` binaries (you will need the Google Benchmark library).
+(2304 cores @ 1.03 GHz). The operating system was Ubuntu 16.04.1 with
+GCC 5.4.0.
+
+For the CPU benchmarks the ATLAS and MKL BLAS implementation were used and are 
+shown in two different tables. For the GPU benchmark, CUDA 7.5 was used. 
+Benchmarks can be run again using the `bench/lstm_{cpu,gpu}_benchmark` binaries
+(you will need the Google Benchmark library).
 
 Parameters of the input/output:
-
 - Height (H) = 32
 - Width (W) = 256
 - Batch (N) = 16
 - Input dim. (K) = 16
 - Output dim. (D) = 16
 
-The throughput is measured terms of the size parameters over 
-the duration (in seconds) to process it.
+The throughput is measured terms of the size parameters over the duration (in seconds) to process it.
 That is: `H * W * N * K * D / duration`.
 
-
-### CPU
-|      Algorithm                  |  Duration (ms)  | Throughput (M items/s) |
+### CPU (ATLAS)
+|      Algorithm                  |   Duration (ms)   | Throughput (M items/s) |
 |---------------------------------|-------------------|------------------------|
-| BM_lstm_cpu_float_fw_inference  | 1026.22 +/- 78.72 |  |
-| BM_lstm_cpu_float_fw_training   | 1078.58 +/- 98.22 |  |
-| BM_lstm_cpu_float_bw            | 1571.09 +/- 247224 |  |
-| BM_lstm_cpu_double_fw_inference |  |  |
-| BM_lstm_cpu_double_fw_training  |  |  |
-| BM_lstm_cpu_double_bw           |  |  |
+| BM_lstm_cpu_float_fw_inference  | 1011.14 +/- 51.78 |       31.713 +/- 1.286 |
+| BM_lstm_cpu_float_fw_training   | 1021.68 +/- 69.76 |       31.434 +/- 1.660 |
+| BM_lstm_cpu_float_bw            | 1450.65 +/- 52.14 |       22.083 +/- 0.684 |
+| BM_lstm_cpu_double_fw_inference |  810.22 +/- 69.32 |       39.731 +/- 2.766 |
+| BM_lstm_cpu_double_fw_training  |  789.67 +/- 21.75 |       40.553 +/- 1.112 |
+| BM_lstm_cpu_double_bw           | 1059.68 +/- 61.95 |       30.281 +/- 1.432 |
 
-It is worth mentioning that, in terms of speed, the BLAS implementation
-plays a decisive role: From the fastest to the slowest, in my machine
-I got the following results: ATLAS > MKL > OPENBLAS ~= GENERIC.
+### CPU (MKL)
+|      Algorithm                  |   Duration (ms)   | Throughput (M items/s) |
+|---------------------------------|-------------------|------------------------|
+| BM_lstm_cpu_float_fw_inference  | 1008.80 +/- 56.25 |       31.807 +/- 1.558 |
+| BM_lstm_cpu_float_fw_training   | 1000.24 +/- 18.66 |       32.004 +/- 0.608 |
+| BM_lstm_cpu_float_bw            | 1006.26 +/- 58.28 |       31.894 +/- 1.613 |
+| BM_lstm_cpu_double_fw_inference | 1004.39 +/- 22.00 |       31.875 +/- 0.685 |
+| BM_lstm_cpu_double_fw_training  | 1000.36 +/- 15.15 |       31.996 +/- 0.496 |
+| BM_lstm_cpu_double_bw           | 1272.63 +/- 81.48 |       25.236 +/- 1.446 |
 
 ### GPU
 |      Algorithm                  |  Duration (ms)  | Throughput (M items/s) |
 |---------------------------------|-----------------|------------------------|
-| BM_lstm_gpu_float_fw_inference  |  36.21 +/- 0.38 |      883.740 +/- 8.846 |
+| BM_lstm_gpu_float_fw_inference  |  36.13 +/- 0.30 |      885.694 +/- 8.846 |
 | BM_lstm_gpu_float_fw_training   |  36.16 +/- 0.39 |      885.113 +/- 9.270 |
 | BM_lstm_gpu_float_bw            |  48.09 +/- 0.02 |      665.382 +/- 0.315 |
 | BM_lstm_gpu_double_fw_inference |  68.32 +/- 0.03 |      468.376 +/- 0.192 |
