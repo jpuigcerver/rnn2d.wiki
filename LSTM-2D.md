@@ -58,10 +58,11 @@ to use it out-of-the-box.
 
 ## Performance
 
-All experiments where performed on a Intel(R) Core(TM) i5-4460  CPU @ 3.20GHz 
-(4 cores), and using a NVIDIA Titan X (kindly provided by NVIDIA). 
-ATLAS BLAS implementation was used for the CPU benchmark and 
-CUDA 8.0 for the GPU benchmark.
+All experiments where performed on a Intel(R) Core(TM) i7-3820 CPU 
+(4 cores @ 3.60GHz, with multithreading), and using a NVIDIA GTX 780 
+(2304 cores @ 1.03 GHz) ATLAS BLAS implementation was used for the CPU benchmark
+and CUDA 7.5 for the GPU benchmark. Benchmarks can be run again using the 
+`bench/lstm_{cpu,gpu}_benchmark` binaries (you will need the Google Benchmark library).
 
 Parameters of the input/output:
 
@@ -75,28 +76,27 @@ The throughput is measured terms of the size parameters over
 the duration (in seconds) to process it.
 That is: `H * W * N * K * D / duration`.
 
+
 ### CPU
-|      Algorithm                  | Duration |    Throughput    |
-|---------------------------------|----------|------------------|
-| BM_lstm_cpu_float_fw_inference  | 811 ms   | 39.4657M items/s |
-| BM_lstm_cpu_float_fw_training   | 812 ms   | 39.4275M items/s |
-| BM_lstm_cpu_float_bw            | 1366 ms  | 23.4206M items/s |
-| BM_lstm_cpu_double_fw_inference | 819 ms   | 39.0957M items/s |
-| BM_lstm_cpu_double_fw_training  | 825 ms   | 38.7963M items/s |
-| BM_lstm_cpu_double_bw           | 1491 ms  | 21.4661M items/s |
+|      Algorithm                  |  Duration (ms)  | Throughput (M items/s) |
+|---------------------------------|-------------------|------------------------|
+| BM_lstm_cpu_float_fw_inference  | 1026.22 +/- 78.72 |  |
+| BM_lstm_cpu_float_fw_training   | 1078.58 +/- 98.22 |  |
+| BM_lstm_cpu_float_bw            | 1571.09 +/- 247224 |  |
+| BM_lstm_cpu_double_fw_inference |  |  |
+| BM_lstm_cpu_double_fw_training  |  |  |
+| BM_lstm_cpu_double_bw           |  |  |
 
 It is worth mentioning that, in terms of speed, the BLAS implementation
 plays a decisive role: From the fastest to the slowest, in my machine
 I got the following results: ATLAS > MKL > OPENBLAS ~= GENERIC.
 
 ### GPU
-|      Algorithm                  | Duration |    Throughput    |
-|---------------------------------|----------|------------------|
-| BM_lstm_gpu_float_fw_inference  | 39 ms    | 810.148M items/s |
-| BM_lstm_gpu_float_fw_training   | 40 ms    | 809.749M items/s |
-| BM_lstm_gpu_float_bw            | 95 ms    | 335.517M items/s |
-| BM_lstm_gpu_double_fw_inference | 168 ms   | 189.929M items/s |
-| BM_lstm_gpu_double_fw_training  | 169 ms   | 189.847M items/s |
-| BM_lstm_gpu_double_bw           | 649 ms   | 49.3099M items/s |
-
-These times were taken using the benchmarks in `bench/lstm_{cpu,gpu}_benchmark`.
+|      Algorithm                  |  Duration (ms)  | Throughput (M items/s) |
+|---------------------------------|-----------------|------------------------|
+| BM_lstm_gpu_float_fw_inference  |  36.21 +/- 0.38 |      883.740 +/- 8.846 |
+| BM_lstm_gpu_float_fw_training   |  36.16 +/- 0.39 |      885.113 +/- 9.270 |
+| BM_lstm_gpu_float_bw            |  48.09 +/- 0.02 |      665.382 +/- 0.315 |
+| BM_lstm_gpu_double_fw_inference |  68.32 +/- 0.03 |      468.376 +/- 0.192 |
+| BM_lstm_gpu_double_fw_training  |  68.36 +/- 0.10 |      468.101 +/- 0.724 |
+| BM_lstm_gpu_double_bw           | 136.44 +/- 0.09 |      234.543 +/- 0.156 |
