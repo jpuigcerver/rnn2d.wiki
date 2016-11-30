@@ -58,8 +58,10 @@ to use it out-of-the-box.
 
 ## Performance
 
-All experiments where performed on a Intel(R) Core(TM) i5-4460  CPU @ 3.20GHz,
-and using a NVIDIA Titan X (kindly provided by NVIDIA).
+All experiments where performed on a Intel(R) Core(TM) i5-4460  CPU @ 3.20GHz 
+(4 cores), and using a NVIDIA Titan X (kindly provided by NVIDIA). 
+ATLAS BLAS implementation was used for the CPU benchmark and 
+CUDA 8.0 for the GPU benchmark.
 
 Parameters of the input/output:
 
@@ -82,6 +84,10 @@ That is: `H * W * N * K * D / duration`.
 | BM_lstm_cpu_double_fw_inference | 819 ms   | 39.0957M items/s |
 | BM_lstm_cpu_double_fw_training  | 825 ms   | 38.7963M items/s |
 | BM_lstm_cpu_double_bw           | 1491 ms  | 21.4661M items/s |
+
+It is worth mentioning that, in terms of speed, the BLAS implementation
+plays a decisive role: From the fastest to the slowest, in my machine
+I got the following results: ATLAS > MKL > OPENBLAS ~= GENERIC.
 
 ### GPU
 |      Algorithm                  | Duration |    Throughput    |
