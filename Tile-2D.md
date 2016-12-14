@@ -9,7 +9,9 @@ by A. Graves and J. Schmidhuber.
 ## Design
 
 This layer has a fairly straightforward implementation. The only detail is that shared memory was used
-in the GPU implementation. 
+in the GPU implementation.
+
+![Tile 2D](images/tile2d_200x209.png)
 
 ## Performance
 
