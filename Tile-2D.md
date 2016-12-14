@@ -9,7 +9,11 @@ by A. Graves and J. Schmidhuber.
 ## Design
 
 This layer has a fairly straightforward implementation. The only detail is that shared memory was used
-in the GPU implementation.
+in the GPU implementation. 
+
+The image below shows how the pixels are grouped into super pixels using a 2x2 tile. Each pixel value
+is added as a new channel in the output image. When the image is not divisible by the size of the
+kernel, zero-padding is used to complete the image.
 
 ![Tile 2D](images/tile2d_200x209.png)
 
