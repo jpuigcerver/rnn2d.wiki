@@ -9,7 +9,7 @@ by A. Graves and J. Schmidhuber.
 ## Design
 
 This layer has a fairly straightforward implementation. The only detail is that shared memory was used
-in the GPU implementation. The 
+in the GPU implementation. 
 
 ## Performance
 
