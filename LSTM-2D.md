@@ -101,9 +101,9 @@ That is: `H * W * N * K * D / duration`.
 ### GPU
 |      Algorithm                  |  Duration (ms)  | Throughput (M items/s) |
 |---------------------------------|-----------------|------------------------|
-| BM_lstm_gpu_float_fw_inference  |  36.13 +/- 0.30 |      885.694 +/- 8.846 |
-| BM_lstm_gpu_float_fw_training   |  36.16 +/- 0.39 |      885.113 +/- 9.270 |
-| BM_lstm_gpu_float_bw            |  48.09 +/- 0.02 |      665.382 +/- 0.315 |
-| BM_lstm_gpu_double_fw_inference |  68.32 +/- 0.03 |      468.376 +/- 0.192 |
-| BM_lstm_gpu_double_fw_training  |  68.36 +/- 0.10 |      468.101 +/- 0.724 |
-| BM_lstm_gpu_double_bw           | 136.44 +/- 0.09 |      234.543 +/- 0.156 |
+| BM_lstm_gpu_float_fw_inference  |  29.56 +/- 0.07 |     1082.421 +/- 2.349 |
+| BM_lstm_gpu_float_fw_training   |  29.54 +/- 0.03 |     1083.410 +/- 1.238 |
+| BM_lstm_gpu_float_bw            |  43.42 +/- 0.06 |      736.948 +/- 1.104 |
+| BM_lstm_gpu_double_fw_inference |  61.01 +/- 0.07 |      524.473 +/- 0.605 |
+| BM_lstm_gpu_double_fw_training  |  61.00 +/- 0.08 |      524.527 +/- 0.722 |
+| BM_lstm_gpu_double_bw           | 130.98 +/- 0.21 |      244.281 +/- 0.421 |
