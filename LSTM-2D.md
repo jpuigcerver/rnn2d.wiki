@@ -59,12 +59,11 @@ to use it out-of-the-box.
 ## Performance
 
 All experiments where performed on a Intel(R) Core(TM) i7-3820 CPU 
-(4 cores @ 3.60GHz, with multithreading), and using a NVIDIA GTX 780 
-(2304 cores @ 1.03 GHz). The operating system was Ubuntu 16.04.1 with
+(4 cores @ 3.60GHz, with multithreading). The operating system was Ubuntu 16.04.1 with
 GCC 5.4.0.
 
 For the CPU benchmarks the ATLAS and MKL BLAS implementation were used and are 
-shown in two different tables. For the GPU benchmark, CUDA 7.5 was used. 
+shown in two different tables. For the GPU benchmark, CUDA 7.5 and 8.0 were used. 
 Benchmarks can be run again using the `bench/lstm_{cpu,gpu}_benchmark` binaries
 (you will need the Google Benchmark library).
 
@@ -98,7 +97,7 @@ That is: `H * W * N * K * D / duration`.
 | BM_lstm_cpu_double_fw_training  | 1000.36 +/- 15.15 |       31.996 +/- 0.496 |
 | BM_lstm_cpu_double_bw           | 1272.63 +/- 81.48 |       25.236 +/- 1.446 |
 
-### GPU
+### GPU (NVIDIA GTX 780, Kepler, 2304 cores @ 1.03 GHz, CUDA 7.5)
 |      Algorithm                  |  Duration (ms)  | Throughput (M items/s) |
 |---------------------------------|-----------------|------------------------|
 | BM_lstm_gpu_float_fw_inference  |  29.56 +/- 0.07 |     1082.421 +/- 2.349 |
@@ -107,3 +106,33 @@ That is: `H * W * N * K * D / duration`.
 | BM_lstm_gpu_double_fw_inference |  61.01 +/- 0.07 |      524.473 +/- 0.605 |
 | BM_lstm_gpu_double_fw_training  |  61.00 +/- 0.08 |      524.527 +/- 0.722 |
 | BM_lstm_gpu_double_bw           | 130.98 +/- 0.21 |      244.281 +/- 0.421 |
+
+### GPU (NVIDIA GTX 660 Ti, Kepler, 1344 @ 0.98 GHz, CUDA 7.5)
+|      Algorithm                  |  Duration (ms)  | Throughput (M items/s) |
+|---------------------------------|-----------------|------------------------|
+| BM_lstm_gpu_float_fw_inference  |  46.91 +/- 0.22 |      682.134 +/- 3.241 |
+| BM_lstm_gpu_float_fw_training   |  47.12 +/- 0.06 |      679.125 +/- 0.836 |
+| BM_lstm_gpu_float_bw            | 111.99 +/- 0.57 |      285.756 +/- 1.435 |
+| BM_lstm_gpu_double_fw_inference |  96.73 +/- 0.09 |      330.815 +/- 0.335 |
+| BM_lstm_gpu_double_fw_training  |  96.78 +/- 0.15 |      330.654 +/- 0.535 |
+| BM_lstm_gpu_double_bw           | 261.64 +/- 0.67 |      122.309 +/- 0.319 |
+
+### GPU (NVIDIA Titan X, Maxwell, 3072 @ 1.08 GHz, CUDA 7.5)
+|      Algorithm                  |  Duration (ms)  | Throughput (M items/s) |
+|---------------------------------|-----------------|------------------------|
+| BM_lstm_gpu_float_fw_inference  |  20.77 +/- 0.04 |     1504.740 +/- 2.897 |
+| BM_lstm_gpu_float_fw_training   |  20.80 +/- 0.04 |     1502.460 +/- 2.832 |
+| BM_lstm_gpu_float_bw            |  27.48 +/- 0.14 |     1137.320 +/- 6.021 |
+| BM_lstm_gpu_double_fw_inference |  56.48 +/- 0.18 |      566.606 +/- 1.767 |
+| BM_lstm_gpu_double_fw_training  |  56.68 +/- 0.08 |      564.669 +/- 0.838 |
+| BM_lstm_gpu_double_bw           | 261.64 +/- 0.20 |      248.582 +/- 0.398 |
+
+### GPU (NVIDIA Titan X, Maxwell, 3072 @ 1.08 GHz, CUDA 8.0)
+|      Algorithm                  |  Duration (ms)  | Throughput (M items/s) |
+|---------------------------------|-----------------|------------------------|
+| BM_lstm_gpu_float_fw_inference  |  39.06 +/- 0.12 |      819.287 +/- 2.469 |
+| BM_lstm_gpu_float_fw_training   |  39.08 +/- 0.05 |      818.828 +/- 1.183 |
+| BM_lstm_gpu_float_bw            |  94.02 +/- 0.56 |      340.360 +/- 2.000 |
+| BM_lstm_gpu_double_fw_inference | 165.65 +/- 0.40 |      193.176 +/- 0.473 |
+| BM_lstm_gpu_double_fw_training  | 167.13 +/- 0.92 |      191.479 +/- 1.077 |
+| BM_lstm_gpu_double_bw           | 657.35 +/- 0.96 |       48.680 +/- 0.072 |
