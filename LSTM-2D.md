@@ -107,7 +107,7 @@ That is: `H * W * N * K * D / duration`.
 | BM_lstm_gpu_double_fw_training  |  61.00 +/- 0.08 |      524.527 +/- 0.722 |
 | BM_lstm_gpu_double_bw           | 130.98 +/- 0.21 |      244.281 +/- 0.421 |
 
-### GPU (NVIDIA GTX 660 Ti, Kepler, 1344 @ 0.98 GHz, CUDA 7.5)
+### GPU (NVIDIA GTX 660 Ti, Kepler, 1344 cores @ 0.98 GHz, CUDA 7.5)
 |      Algorithm                  |  Duration (ms)  | Throughput (M items/s) |
 |---------------------------------|-----------------|------------------------|
 | BM_lstm_gpu_float_fw_inference  |  46.91 +/- 0.22 |      682.134 +/- 3.241 |
@@ -117,7 +117,7 @@ That is: `H * W * N * K * D / duration`.
 | BM_lstm_gpu_double_fw_training  |  96.78 +/- 0.15 |      330.654 +/- 0.535 |
 | BM_lstm_gpu_double_bw           | 261.64 +/- 0.67 |      122.309 +/- 0.319 |
 
-### GPU (NVIDIA Titan X, Maxwell, 3072 @ 1.08 GHz, CUDA 7.5)
+### GPU (NVIDIA Titan X, Maxwell, 3072 cores @ 1.08 GHz, CUDA 7.5)
 |      Algorithm                  |  Duration (ms)  | Throughput (M items/s) |
 |---------------------------------|-----------------|------------------------|
 | BM_lstm_gpu_float_fw_inference  |  20.77 +/- 0.04 |     1504.740 +/- 2.897 |
@@ -127,7 +127,7 @@ That is: `H * W * N * K * D / duration`.
 | BM_lstm_gpu_double_fw_training  |  56.68 +/- 0.08 |      564.669 +/- 0.838 |
 | BM_lstm_gpu_double_bw           | 261.64 +/- 0.20 |      248.582 +/- 0.398 |
 
-### GPU (NVIDIA Titan X, Maxwell, 3072 @ 1.08 GHz, CUDA 8.0)
+### GPU (NVIDIA Titan X, Maxwell, 3072 cores @ 1.08 GHz, CUDA 8.0)
 |      Algorithm                  |  Duration (ms)  | Throughput (M items/s) |
 |---------------------------------|-----------------|------------------------|
 | BM_lstm_gpu_float_fw_inference  |  39.06 +/- 0.12 |      819.287 +/- 2.469 |
