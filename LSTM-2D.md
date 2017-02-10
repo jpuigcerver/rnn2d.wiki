@@ -136,3 +136,7 @@ That is: `H * W * N * K * D / duration`.
 | BM_lstm_gpu_double_fw_inference | 165.65 +/- 0.40 |      193.176 +/- 0.473 |
 | BM_lstm_gpu_double_fw_training  | 167.13 +/- 0.92 |      191.479 +/- 1.077 |
 | BM_lstm_gpu_double_bw           | 657.35 +/- 0.96 |       48.680 +/- 0.072 |
+
+### GPU (NVIDIA GTX 1060, Pascal, 1280 cores @ 1.55 GHz, CUDA 8.0)
+Pending
+
