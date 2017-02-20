@@ -58,11 +58,6 @@ to use it out-of-the-box.
 
 ## Performance
 
-All experiments where performed on a . The operating system was Ubuntu 16.04.1 with
-GCC 5.4.0.
-
-For the CPU benchmarks the ATLAS and MKL BLAS implementation were used and are 
-shown in two different tables. For the GPU benchmark, CUDA 7.5 and 8.0 were used. 
 Benchmarks can be run again using the `bench/lstm_{cpu,gpu}_benchmark` binaries
 (you will need the Google Benchmark library).
 
@@ -76,13 +71,27 @@ Parameters of the input/output:
 The throughput is measured terms of the size parameters over the duration (in seconds) to process it.
 That is: `H * W * N * K * D / duration`.
 
-### CPU (ATLAS, Intel(R) Core(TM) i7-3820, 4 cores @ 3.60GHz)
-pending
+### CPU (ATLAS, Intel(R) Core(TM) i7-3820, 4 cores @ 3.60GHz, Ubuntu 16.04.1, GCC 5.4.0)
+|      Algorithm              |  Duration (ms)    | Throughput (M items/s) |
+|-----------------------------|-------------------|------------------------|
+| Forward Inference (float)   | 1103.70 +/- 28.06 |       29.010 +/- 0.666 |
+| Forward Training (float)    | 1106.51 +/- 34.41 |       28.945 +/- 0.818 |
+| Backward (float)            | 935.52 +/- 113.30 |       34.683 +/- 3.967 |
+| Forward Inference (double)  | 1110.14 +/- 27.52 |       28.841 +/- 0.669 |
+| Forward Training (double)   | 1116.45 +/- 41.64 |       28.698 +/- 0.987 |
+| Backward (double)           | 1040.95 +/- 95.25 |       30.997 +/- 2.806 |
 
-### CPU (MKL, Intel(R) Core(TM) i7-3820, 4 cores @ 3.60GHz)
-pending
+### CPU (MKL, Intel(R) Core(TM) i7-3820, 4 cores @ 3.60GHz, Ubuntu 16.04.1, GCC 5.4.0)
+|      Algorithm              |  Duration (ms)   | Throughput (M items/s) |
+|-----------------------------|------------------|------------------------|
+| Forward Inference (float)   | 466.47 +/- 50.95 |       69.409 +/- 7.418 |
+| Forward Training (float)    | 457.35 +/- 49.39 |       70.745 +/- 7.209 |
+| Backward (float)            | 393.45 +/- 42.93 |       82.271 +/- 8.659 |
+| Forward Inference (double)  | 531.69 +/- 63.26 |       61.043 +/- 7.237 |
+| Forward Training (double)   | 524.35 +/- 59.41 |       61.818 +/- 7.005 |
+| Backward (double)           | 521.32 +/- 52.75 |       61.980 +/- 5.915 |
 
-### GPU (NVIDIA GTX 780, Kepler, 2304 cores @ 1.03 GHz, CUDA 7.5)
+### GPU (NVIDIA GTX 780, Kepler, 2304 cores @ 1.03 GHz, CUDA 7.5, Ubuntu 16.04.1, GCC 5.4.0)
 |      Algorithm              |  Duration (ms)  | Throughput (M items/s) |
 |-----------------------------|-----------------|------------------------|
 | Forward Inference (float)   |  32.32 +/- 0.04 |      990.247 +/- 1.225 |
@@ -92,7 +101,7 @@ pending
 | Forward Training (double)   |  64.48 +/- 0.05 |      496.290 +/- 0.393 |
 | Backward (double)           | 117.04 +/- 0.04 |      273.407 +/- 0.103 |
 
-### GPU (NVIDIA GTX 660 Ti, Kepler, 1344 cores @ 0.98 GHz, CUDA 7.5)
+### GPU (NVIDIA GTX 660 Ti, Kepler, 1344 cores @ 0.98 GHz, CUDA 7.5, Ubuntu 16.04.1, GCC 5.4.0)
 |      Algorithm              |  Duration (ms)  | Throughput (M items/s) |
 |-----------------------------|-----------------|------------------------|
 | Forward Inference (float)   |  51.03 +/- 0.14 |      627.133 +/- 1.703 |
