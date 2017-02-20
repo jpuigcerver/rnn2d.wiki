@@ -81,6 +81,16 @@ That is: `H * W * N * K * D / duration`.
 | Forward Training (double)   | 1116.45 +/- 41.64 |       28.698 +/- 0.987 |
 | Backward (double)           | 1040.95 +/- 95.25 |       30.997 +/- 2.806 |
 
+### CPU (OpenBLAS, Intel(R) Core(TM) i7-3820, 4 cores @ 3.60GHz, Ubuntu 16.04.1, GCC 5.4.0)
+|      Algorithm              |  Duration (ms)    | Throughput (M items/s) |
+|-----------------------------|-------------------|------------------------|
+| Forward Inference (float)   |  920.68 +/- 40.30 |       34.816 +/- 1.352 |
+| Forward Training (float)    |  911.67 +/- 20.58 |       35.117 +/- 0.734 |
+| Backward (float)            |  422.96 +/- 28.68 |       75.973 +/- 4.660 |
+| Forward Inference (double)  |  487.31 +/- 60.76 |       66.583 +/- 7.365 |
+| Forward Training (double)   |  481.00 +/- 55.17 |       67.282 +/- 6.594 |
+| Backward (double)           |  564.12 +/- 38.41 |       56.969 +/- 3.579 |
+
 ### CPU (MKL, Intel(R) Core(TM) i7-3820, 4 cores @ 3.60GHz, Ubuntu 16.04.1, GCC 5.4.0)
 |      Algorithm              |  Duration (ms)   | Throughput (M items/s) |
 |-----------------------------|------------------|------------------------|
