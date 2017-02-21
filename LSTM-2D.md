@@ -148,6 +148,12 @@ all benchmarks were run with options:
 | Forward Training (double)   | 165.36 +/- 1.45 |      193.531 +/- 1.638 |
 | Backward (double)           | 663.10 +/- 3.13 |       50.546 +/- 0.257 |
 
-### GPU (NVIDIA GTX 1060, Pascal, 1280 cores @ 1.55 GHz, CUDA 8.0)
-Pending
-
+### GPU (NVIDIA GTX 1060, Pascal, 1280 cores @ 1.55 GHz, CUDA 8.0, Ubuntu 16.04.1, GCC 5.4.0)
+|      Algorithm              |  Duration (ms)  | Throughput (M items/s) |
+|-----------------------------|-----------------|------------------------|
+| Forward Inference (float)   |  37.23 +/- 0.12 |      859.683 +/- 2.651 |
+| Forward Training (float)    |  37.09 +/- 0.03 |      862.661 +/- 0.723 |
+| Backward (float)            | 103.05 +/- 1.45 |      310.601 +/- 4.263 |
+| Forward Inference (double)  | 213.05 +/- 0.09 |      150.201 +/- 0.066 |
+| Forward Training (double)   | 213.01 +/- 0.10 |      150.228 +/- 0.074 |
+| Backward (double)           | 840.80 +/- 2.83 |       38.058 +/- 0.130 |
