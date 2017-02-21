@@ -69,7 +69,14 @@ Parameters of the input/output:
 - Output dim. (D) = 16
 
 The throughput is measured terms of the size parameters over the duration (in seconds) to process it.
-That is: `H * W * N * K * D / duration`.
+That is: `H * W * N * K * D / duration`. 
+
+The table shows the mean and standard deviation over 50 repetitions. More specifically, 
+all benchmarks were run with options:
+- `--benchmark_filter="BM_(fw|bw_ALL)"`
+- `--benchmark_min_time=1`
+- `--benchmark_repetitions=50`
+- `--benchmark_report_aggregates_only=true`
 
 ### CPU (ATLAS, Intel(R) Core(TM) i7-3820, 4 cores @ 3.60GHz, Ubuntu 16.04.1, GCC 5.4.0)
 |      Algorithm              |  Duration (ms)    | Throughput (M items/s) |
@@ -121,25 +128,25 @@ That is: `H * W * N * K * D / duration`.
 | Forward Training (double)   | 102.50 +/- 0.22 |      312.963 +/- 0.765 |
 | Backward (double)           | 239.06 +/- 1.14 |      133.864 +/- 0.651 |
 
-### GPU (NVIDIA Titan X, Maxwell, 3072 cores @ 1.08 GHz, CUDA 7.5)
-|      Algorithm                  |  Duration (ms)  | Throughput (M items/s) |
-|---------------------------------|-----------------|------------------------|
-| BM_lstm_gpu_float_fw_inference  |  20.77 +/- 0.04 |     1504.740 +/- 2.897 |
-| BM_lstm_gpu_float_fw_training   |  20.80 +/- 0.04 |     1502.460 +/- 2.832 |
-| BM_lstm_gpu_float_bw            |  27.48 +/- 0.14 |     1137.320 +/- 6.021 |
-| BM_lstm_gpu_double_fw_inference |  56.48 +/- 0.18 |      566.606 +/- 1.767 |
-| BM_lstm_gpu_double_fw_training  |  56.68 +/- 0.08 |      564.669 +/- 0.838 |
-| BM_lstm_gpu_double_bw           | 261.64 +/- 0.20 |      248.582 +/- 0.398 |
+### GPU (NVIDIA Titan X, Maxwell, 3072 cores @ 1.08 GHz, CUDA 7.5, Ubuntu 14.04.5, GCC 4.8.5)
+|      Algorithm              |  Duration (ms)  | Throughput (M items/s) |
+|-----------------------------|-----------------|------------------------|
+| Forward Inference (float)   |  22.83 +/- 0.02 |     1369.140 +/- 0.929 |
+| Forward Training (float)    |  22.89 +/- 0.01 |     1365.220 +/- 0.601 |
+| Backward (float)            |  25.43 +/- 0.05 |     1229.080 +/- 2.215 |
+| Forward Inference (double)  |  61.85 +/- 0.07 |      517.358 +/- 0.604 |
+| Forward Training (double)   |  61.72 +/- 0.03 |      518.493 +/- 0.236 |
+| Backward (double)           | 109.81 +/- 0.05 |      291.413 +/- 0.143 |
 
-### GPU (NVIDIA Titan X, Maxwell, 3072 cores @ 1.08 GHz, CUDA 8.0)
-|      Algorithm                  |  Duration (ms)  | Throughput (M items/s) |
-|---------------------------------|-----------------|------------------------|
-| BM_lstm_gpu_float_fw_inference  |  39.06 +/- 0.12 |      819.287 +/- 2.469 |
-| BM_lstm_gpu_float_fw_training   |  39.08 +/- 0.05 |      818.828 +/- 1.183 |
-| BM_lstm_gpu_float_bw            |  94.02 +/- 0.56 |      340.360 +/- 2.000 |
-| BM_lstm_gpu_double_fw_inference | 165.65 +/- 0.40 |      193.176 +/- 0.473 |
-| BM_lstm_gpu_double_fw_training  | 167.13 +/- 0.92 |      191.479 +/- 1.077 |
-| BM_lstm_gpu_double_bw           | 657.35 +/- 0.96 |       48.680 +/- 0.072 |
+### GPU (NVIDIA Titan X, Maxwell, 3072 cores @ 1.08 GHz, CUDA 8.0, Ubuntu 14.04.5, GCC 4.8.5)
+|      Algorithm              |  Duration (ms)  | Throughput (M items/s) |
+|-----------------------------|-----------------|------------------------|
+| Forward Inference (float)   |  32.03 +/- 0.19 |      999.193 +/- 5.908 |
+| Forward Training (float)    |  32.47 +/- 0.11 |      985.505 +/- 3.297 |
+| Backward (float)            |  84.70 +/- 0.25 |      377.795 +/- 1.134 |
+| Forward Inference (double)  | 165.01 +/- 0.10 |      193.923 +/- 0.114 |
+| Forward Training (double)   | 165.36 +/- 1.45 |      193.531 +/- 1.638 |
+| Backward (double)           | 663.10 +/- 3.13 |       50.546 +/- 0.257 |
 
 ### GPU (NVIDIA GTX 1060, Pascal, 1280 cores @ 1.55 GHz, CUDA 8.0)
 Pending
